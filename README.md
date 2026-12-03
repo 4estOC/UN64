@@ -4,7 +4,7 @@ Unleashed 64 is a project to run all N64 games Unleashed on overclocked hardware
 
 ## ⬇️ Download UN64 Patcher v0.046
 
-**[Download UN64 Patcher.exe](https://github.com/4estOC/UN64/raw/main/UN64%20Patcher.exe)** · [Supported games](Supported%20Games.txt)
+**[Download UN64 Patcher latest release](https://github.com/4estOC/UN64/releases)** · [Supported games](Supported%20Games.txt)
 
 A standalone Windows app (Windows 7 or later, 64-bit). No installer and nothing else to download: run the exe.
 
