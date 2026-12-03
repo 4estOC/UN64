@@ -1,196 +1,591 @@
-UN64 Patcher - Supported Games by Feature
-=========================================
-Updated 2026-11-23. 46 games can be patched; 4 more are recognised but not patchable yet.
-All ROMs must be unmodified USA dumps (.z64, .v64 or .n64). Where a specific revision is
-needed it is shown in brackets, e.g. (Rev 1). The original ROM is never changed - the
-patched copy is saved next to it, or in the folder chosen with the Destination button.
+UN64 Patcher - Supported Games
+==============================
+Updated 2026-12-03 (v0.096). 66 games can be patched, in 96 ROM releases (regions and revisions).
 
-All patches are EXPERIMENTAL and untested on real hardware unless noted otherwise.
+  - Use unmodified dumps (.z64, .v64 or .n64) of the releases listed in section 4 - USA releases, plus
+    three Japan-only games. Every release of a game gets the same options unless a note says otherwise.
+  - The original ROM is never changed: the patched copy is saved next to it, or in the folder chosen
+    with the Destination button. Output: Datel File makes a code file for the SummerCart64 instead.
+  - Expansion Pak: needed by the 360i, 270p, 540i, Hx2 and Vx2 resolutions, by wide 480i (section 2),
+    by Mortal Kombat Trilogy's widescreen, by Banjo-Tooie's frame rate and draw distance, and by every
+    Datel file. Donkey Kong 64 and Majora's Mask need one anyway.
+  - All patches are experimental: most were tried in Project64 only, not on a console (section 5).
 
-
-1. ASPECT RATIO: 3:2, 16:10, 16:9 and 21:9  (27 games)
--------------------------------------------------------
-The 3D camera is widened to the chosen aspect. Set your TV / emulator / Analogue 3D to
-stretch the picture to the same aspect. HUD and 2D art are stretched along with it.
-
-  1080 Snowboarding
-  Banjo-Kazooie                        (original 1.0 release)
-  Castlevania: Legacy of Darkness
-  Clay Fighter 63 1/3
-  Conker's Bad Fur Day
-  Diddy Kong Racing                    (Rev 1)
-  Gex 3: Deep Cover Gecko
-  GoldenEye 007
-  Harvest Moon 64
-  Hydro Thunder
-  Jet Force Gemini
-  Killer Instinct Gold                 (Rev 2)
-  Legend of Zelda: Ocarina of Time     (1.0)   - a few menu/overlay views stay 4:3
-  Mario Kart 64
-  Mega Man 64
-  Mystical Ninja Starring Goemon
-  Ogre Battle 64                       (Rev 1)
-  Perfect Dark                         (Rev 1)
-  Re-Volt
-  Star Fox 64
-  Star Wars: Rogue Squadron            (Rev 1)
-  Super Mario 64
-  Super Smash Bros.
-  Superman 64
-  Wave Race 64                         (Rev 1)
-  Wipeout 64
-  Yoshi's Story
-
-16:9 only:
-  Mortal Kombat Trilogy                (Rev 2) - 424x240 16:9 rework with 480i output.
-                                        Needs an Expansion Pak. Not available at 4:3,
-                                        3:2, 16:10 or 21:9.
-
-Built-in widescreen (not patched by UN64 - use the game's own setting):
-  Banjo-Tooie                          - Settings -> Wide-Screen Mode
+Contents
+  1. Quick reference - every game and its options at a glance
+  2. Options explained - aspect ratio, resolution, frame rate, black bars, draw distance, output
+  3. Per-game notes - everything to know about a game, in one place
+  4. Releases - which regions and revisions are supported
+  5. Testing and history
 
 
-2. ASPECT RATIO: 4:3 (original)  (44 games)
---------------------------------------------
-Keeps the game's own 4:3 picture and only applies the Resolution and/or Frame rate options
-you pick. Works for every game in sections 3 and 4. Not available for Perfect Dark (it has
-no resolution or frame-rate patch yet) or Mortal Kombat Trilogy (16:9 only). Choosing
-4:3 + Original resolution + Original frame rate leaves a ROM unchanged, so no file is made.
+1. QUICK REFERENCE
+--------------------------------------------------------------------------------------------
+66 games, 96 ROMs - each game is one row below; every region and revision of a game is a ROM.
+
+Game                                Aspect        Resolution                    Frame rate                Letterbox  Draw dist.
+1080 Snowboarding                   all           480i,360i,270p,540i,Hx2,Vx2   uncapped,40               -          yes
+Banjo-Kazooie                       all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60              -          yes
+Banjo-Tooie                         own + 3 more  480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           -          yes
+Blast Corps                         all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Castlevania: Legacy of Darkness     all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Clay Fighter 63 1/3                 all           480i,360i,270p,540i,Hx2,Vx2   uncapped                  -          yes
+Conker's Bad Fur Day                all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60              -          yes
+Cruis'n USA                         all           480i,360i,270p,540i,Hx2,Vx2   -                         -          -
+Dark Rift                           all           480i,360i,270p,540i,Hx2,Vx2   uncapped                  -          yes
+Diddy Kong Racing                   all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,50,40        -          yes
+Donkey Kong 64                      all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Doom 64                             all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,50,40        -          yes
+Eikou no Saint Andrews              all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+F-Zero X                            all           480i,360i,270p,540i,Hx2,Vx2   uncapped,50,40            -          yes
+FIFA Soccer 64                      all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Gex 3: Deep Cover Gecko             all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+GoldenEye 007                       all           480i,360i,270p,540i,Hx2,Vx2   unleashed(timer),40       -          yes
+Harvest Moon 64                     all           480i,360i,270p,540i,Hx2,Vx2   uncapped,50,40            -          yes
+Hexen                               all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Hydro Thunder                       all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+International Superstar Soccer 64   all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Jet Force Gemini                    all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           -          yes
+Killer Instinct Gold                all           480i,360i,270p,540i,Hx2,Vx2   uncapped,40               -          yes
+Kirby 64: The Crystal Shards        all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Legend of Zelda: Majora's Mask      all           480i,360i,270p,540i,Hx2,Vx2   -                         yes        yes
+Legend of Zelda: Ocarina of Time    all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60 (interp.)    yes        yes
+Mario Kart 64                       all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           -          yes
+Mega Man 64                         all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Mischief Makers                     all           480i,360i,270p,540i,Hx2,Vx2   uncapped,40               -          yes
+Mortal Kombat Trilogy               3:2 to 21:9   480i,360i,270p,540i,Hx2,Vx2   uncapped,40               -          -
+MRC: Multi-Racing Championship      all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Mystical Ninja Starring Goemon      all           480i,360i,270p,540i,Hx2,Vx2   uncapped,50,40            -          yes
+NBA Hangtime                        -             480i,360i,270p,540i,Hx2,Vx2   -                         -          -
+Ogre Battle 64                      all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Paper Mario                         all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Perfect Dark                        all           480i,360i,270p,540i,Hx2,Vx2   unleashed(timer),40       -          yes
+Pilotwings 64                       all           480i,360i,270p,540i,Hx2,Vx2   unleashed(timer)          -          yes
+Quake II                            all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,50,40        -          yes
+Quest 64                            all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Re-Volt                             all           480i,360i,270p,540i,Hx2,Vx2   uncapped,40               -          yes
+Resident Evil 2                     all (pbox)    480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Ridge Racer 64 (RR64)               all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Road Rash 64                        all           480i,360i,270p,540i,Hx2,Vx2   unleashed(timer),50,40    -          yes
+Saikyou Habu Shougi                 all           own 640x480i (see below)      -                         -          yes
+San Francisco Rush: Extreme Racing  all           480i,360i,270p,540i,Hx2,Vx2   uncapped                  -          yes
+Shadow Man                          all           480i,360i,270p,540i,Hx2,Vx2   uncapped,40               -          yes
+Star Fox 64                         all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Star Wars Episode I: Racer          all           480i,360i,270p,540i,Hx2,Vx2   unleashed(timer),50,40    -          yes
+Star Wars: Rogue Squadron           all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Star Wars: Shadows of the Empire    all           480i,360i,270p,540i,Hx2,Vx2   unleashed(timer)          -          yes
+Super Mario 64                      all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Super Smash Bros.                   all           480i,360i,270p,540i,Hx2,Vx2   uncapped,50,40            -          yes
+Superman 64                         all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           -          yes
+Tarzan                              all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Tetrisphere                         all           480i,360i,270p,540i,Hx2,Vx2   uncapped                  -          yes
+Turok 2: Seeds of Evil              all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           yes        yes
+Turok 3: Shadow of Oblivion         all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           yes        yes
+Turok: Dinosaur Hunter              all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           -          yes
+Turok: Rage Wars                    all           480i,360i,270p,540i,Hx2,Vx2   unleashed,60,40           yes        yes
+War Gods                            all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Wave Race 64                        all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Wayne Gretzky's 3D Hockey           all           480i,360i,270p,540i,Hx2,Vx2   uncapped                  -          yes
+Wipeout 64                          all           480i,360i,270p,540i,Hx2,Vx2   timer                     -          yes
+Wonder Project J2                   all           480i,360i,270p,540i,Hx2,Vx2   uncapped                  -          yes
+WWF No Mercy                        all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+Yoshi's Story                       all           480i,360i,270p,540i,Hx2,Vx2   -                         -          yes
+
+Saikyou Habu Shougi already draws 640x480 itself (its own 640-wide interlaced mode); the
+resolution options leave it as it is. Resident Evil 2 draws 640x480 itself when an Expansion Pak is
+present (section 3).
+Frame rate (one column): uncapped = the stock game already presents each frame as soon as it's
+drawn (up to the 60 fps video signal), so there is nothing to unleash; unleashed = the patch lifts the
+game's frame cap at correct game speed; unleashed(timer) = uncapped stock game whose timer reads the
+CPU clock, which an overclock speeds up - Unleashed keeps it on the video signal (section 2, Frame rate); 60 / 50 / 40 = caps at up to 60 / 50 / 40 fps on top of that (50 shows frames 1, 1, 1, 1, 2
+retraces apart on the 60 Hz signal; in the 50 Hz resolutions 50 = every retrace). -: the game steps
+its logic once per frame at its own 20 / 30 fps, so a higher rate would speed it up (section 2, Frame rate);
+timer = capped like "-", but its own frame limiter is kept on the video signal so an overclock no longer
+speeds it up. Banjo-Kazooie, Banjo-Tooie and Conker: unleashed while you play (section 2, Frame rate). Draw dist. "-":
+no projection or culling distance was found that limits what is drawn (section 2, Draw distance).
+"all" aspect = 4:3, 3:2, 16:10, 16:9, 21:9. Resolution: 360i (60 Hz NTSC), 270p and 540i (50 Hz PAL): section 2. Banjo-Tooie: 16:9 is its own Wide-Screen Mode, UN64
+adds 3:2, 16:10 and 21:9. Every game also keeps "Original" (240p) resolution.
 
 
-3. RESOLUTION: 360p, 360i, 480i and 540i  (44 games)
-----------------------------------------------------
-480i: the game's video modes are switched to their interlaced 480i twins (the picture is
-still drawn at 240 lines). 360p / 360i / 540i are EXPERIMENTAL re-scaled modes with a
-non-standard refresh, built for the Analogue 3D's scaler - a plain TV may not sync.
-"Original" leaves the video mode unchanged.
+2. OPTIONS EXPLAINED
+====================
 
-  1080 Snowboarding
-  Banjo-Kazooie                        (original 1.0 release)
-  Banjo-Tooie
-  Castlevania: Legacy of Darkness
-  Clay Fighter 63 1/3
-  Conker's Bad Fur Day
-  Cruis'n USA                          (Rev 2)
-  Diddy Kong Racing                    (Rev 1)
-  Donkey Kong 64
-  F-Zero X
-  Gex 3: Deep Cover Gecko
-  GoldenEye 007                        - its video data is repacked (takes a few seconds)
-  Harvest Moon 64
-  Hydro Thunder
-  Jet Force Gemini
-  Killer Instinct Gold                 (Rev 2) - boot logos / menus; fights already run at 480i
-  Kirby 64: The Crystal Shards
-  Legend of Zelda: Majora's Mask
-  Legend of Zelda: Ocarina of Time     (1.0)
-  Mario Kart 64
-  Mega Man 64
-  Mischief Makers                      (Rev 1)
-  Mystical Ninja Starring Goemon
-  Ogre Battle 64                       (Rev 1)
-  Paper Mario
-  Re-Volt
-  Resident Evil 2                      (Rev 1)
-  Ridge Racer 64 (RR64)
-  Road Rash 64
-  San Francisco Rush: Extreme Racing   (Rev 1)
-  Shadow Man
-  Star Fox 64
-  Star Wars Episode I: Racer
-  Star Wars: Rogue Squadron            (Rev 1)
-  Super Mario 64
-  Super Smash Bros.
-  Superman 64
-  Tarzan
-  Turok 2: Seeds of Evil               (Rev 1)
-  Turok 3: Shadow of Oblivion
-  Turok: Rage Wars                     (Rev 1)
-  Wave Race 64                         (Rev 1)
-  Wipeout 64
-  Yoshi's Story
+ASPECT RATIO: Original (4:3), 3:2, 16:10, 16:9, 21:9  (65 games; all but NBA Hangtime)
+--------------------------------------------------------------------------------------
+The 3D camera is widened to the chosen aspect (Hor+: more is seen at the sides). Set your TV /
+emulator / Analogue 3D to stretch the picture to the same aspect; HUD and 2D art are stretched along
+with it. Original keeps the game's own 4:3 picture and applies only the other options; with every
+option on Original a ROM would be unchanged, so no file is made. Exceptions: Resident Evil 2 is
+pillarboxed, Mischief Makers (2D) shows more of the stage, Mortal Kombat Trilogy Rev 2 is a
+widescreen rework with no 4:3 build - see section 3.
 
-480i only:
-  Mortal Kombat Trilogy                (Rev 2) - always 480i, part of its 16:9 patch
+RESOLUTION  (480i: 66 games; 360i, 270p, 540i, Hx2, Vx2: 65 games, all but Saikyou Habu Shougi)
+-----------------------------------------------------------------------------------------------
+Original (240p) leaves the game's video mode as it is.
 
-Not available yet:
-  Perfect Dark                         - its video mode is set at run time; widescreen only
+480i - the game's video modes are switched to their interlaced 480i twins: exactly 640x480 (240 lines
+  per field), the same picture in both fields, so it is shown clean (no flicker) at every aspect. At
+  4:3 the game still draws its own 320-wide picture.
+  Wide 480i: at 3:2, 16:10, 16:9 and 21:9 these games draw a wider picture instead of stretching 320
+  pixels - 240 x the aspect, rounded: 360, 384, 427 and 560 x 240 - so the wider view is real extra
+  pixels (needs an Expansion Pak): Castlevania: Legacy of Darkness, Clay Fighter 63 1/3, Diddy Kong
+  Racing, F-Zero X, Gex 3, Mario Kart 64, Mega Man 64, Mischief Makers (Rev 1), Ogre Battle 64
+  (Rev 1), Paper Mario, Quest 64, Ridge Racer 64, Star Fox 64 (original release), Super Smash Bros.,
+  Superman 64, Turok: Dinosaur Hunter (original release), Wave Race 64. Every other game keeps the
+  320-wide picture stretched to the aspect.
 
+The other resolutions make the game itself draw a bigger picture - through its own renderer where it
+has one, otherwise through a display-list routine the patch adds (it scales the game's 2D and views
+and moves its framebuffers to the Expansion Pak). All need an Expansion Pak; some ROMs grow by 64 KB
+or to 17 MB (section 3). 2D (HUD, menus, text) is scaled to match.
+  360i - 360 lines at the aspect's width (480 at 4:3, 540 at 3:2, 576 at 16:10, 640 at 16:9 and 21:9),
+         sent as a native 360-line interlaced signal at 60 Hz (NTSC). A display that shows every
+         signal in a 480-line frame shows it as a 360-line band, not full screen.
+  270p - 270 lines, 270 x the aspect wide (360 / 405 / 432 / 480 / 630), sent as a native 270-line
+         progressive signal at 50 Hz with PAL timing (270 lines don't fit a 60 Hz NTSC field).
+  540i - 540 lines at half that width (360 / 405 / 432 / 480; 21:9 is capped at 480), interlaced, at
+         50 Hz with PAL timing.
+  Hx2  - 640 pixels per line instead of 320 (twice the horizontal detail), progressive 240 lines.
+  Vx2  - twice the lines (480 instead of 240), shown as a 480i signal that fills the same picture,
+         so the shape is right at every aspect.
+  50 Hz (270p, 540i): games that step their logic or make their sound per retrace may run at 5/6
+  speed. Games whose code picks 50 Hz sound settings from the console's TV type get their PAL
+  settings (Diddy Kong Racing, Gex 3, Harvest Moon 64, Jet Force Gemini, Mario Kart 64, Mega Man 64,
+  Ogre Battle 64, Paper Mario, Ridge Racer 64, Star Fox 64, WWF No Mercy, Wipeout 64, Re-Volt - its
+  game timing too); the sound speed itself is not measured yet. Road Rash 64, Wave Race 64 and
+  Superman 64 keep their 60 Hz settings (their PAL ones broke them). Up to 40 fps can't be used with
+  270p / 540i (40 doesn't divide 50): choosing them moves the frame rate menu to Original; up to 60
+  gives up to 50 there.
+  Where a game only gets these resolutions on some releases, the others keep their video mode and the
+  log says so (section 3 and 4).
+  Built in, not patched: Perfect Dark's own Options -> Video -> Hi-Res (640x220).
 
-4. FRAME RATE: up to 60 fps / up to 40 fps  (5 games)
-------------------------------------------------------
-Raises how often the game presents a new frame. The ~60 Hz video retrace is the ceiling,
-so overclocking (e.g. Analogue 3D Unleashed) helps the game reach the target but never
-exceed it. Most games run their logic once per frame, so they also run faster as the frame
-rate climbs (Mario Kart 64 is the exception). Up to 40 fps is the gentler option.
+FRAME RATE: Original, up to 40 / 50 / 60 fps, Unleashed  (37 games)
+------------------------------------------------------------------
+Raises how often the game presents a new frame, only where game speed stays correct (each checked
+against the stock game in Project64). The ~60 Hz video signal is the ceiling: an overclock (e.g.
+Analogue 3D Unleashed) helps the game reach it but never exceed it.
+  Unleashed - every frame cap the patcher can take off at correct speed (files tagged "Unleashed-fps").
+              For most games this is the up-to-60 patch; games that already run uncapped are left as
+              they are; for games timed by the CPU clock ("timer"), the game's clock is moved onto the
+              video signal so an overclock no longer speeds them up.
+  Up to 60 / 50 / 40 - caps on top of that. 40 shows frames 1, 2, 1, 2 retraces apart; 50 shows 1,
+              1, 1, 1, 2 (in the 50 Hz resolutions every retrace already is 50).
+The quick reference's Frame rate column gives each game's choices; its legend explains the words.
 
+Games with an up-to-60 / Unleashed patch:
                                        60 fps   40 fps
-  Diddy Kong Racing   (Rev 1)            yes      yes
-  Gex 3: Deep Cover Gecko                yes      -
-  Mario Kart 64                          yes      -     game speed stays correct at 60;
-                                                        music may play fast
-  Star Fox 64                            yes      yes
-  Yoshi's Story                          yes      -
+  Banjo-Kazooie                          yes      -      uncapped while you play (input gate)
+  Banjo-Tooie                            yes      yes*   needs an Expansion Pak; input gate
+  Conker's Bad Fur Day                   yes      -      input gate; above 30 depends on CPU speed
+  Diddy Kong Racing                      yes      yes
+  Doom 64                                yes      yes    and 50
+  Jet Force Gemini                       yes      yes*
+  Mario Kart 64                          yes      yes    races; menus / logos keep stock pacing
+  Legend of Zelda: Ocarina of Time       yes      -      frame interpolation (USA 1.0; Expansion Pak)
+  Quake II                               yes      yes*   and 50
+  Superman 64                            yes      yes*
+  Turok: Dinosaur Hunter                 yes      yes*
+  Turok 2: Seeds of Evil                 yes      yes*   3-4 player split screen keeps its own limit
+  Turok 3: Shadow of Oblivion            yes      yes*
+  Turok: Rage Wars                       yes      yes*   split screen keeps its own limit
+  * up to 40 made from the same logic as the 60 patch; not checked separately.
+Input gate (Banjo-Kazooie, Banjo-Tooie, Conker): the cap is lifted only while you play - a button
+down or the stick off centre on controller 1, and 1.5 s after - so intros, cutscenes and attract
+demos run exactly as stock.
+
+Games that already run up to 60 on their own get up to 40 (and some 50). The patch keeps the game's
+own pacing and only skips showing frames that come before the 40 fps grid, so every screen keeps its
+speed; a frame that misses its place on the grid is dropped, not held. Shown below: frames shown a
+second in Project64 at 40 / frames the game drew (stock).
+  1080 Snowboarding                    26 / 26 (draws slower than 40 in Project64)
+  F-Zero X                             35 / 53; also 50
+  GoldenEye 007                        35 / 52; also Unleashed (timer)
+  Harvest Moon 64                      18.5 / 18.5; also 50
+  Killer Instinct Gold                 fights and attract demo (logos keep their own rate)
+  Mischief Makers                      38 / 57
+  Mortal Kombat Trilogy                39 / 58 (all releases)
+  Mystical Ninja Starring Goemon       34 / 51; also 50
+  Perfect Dark                         intro timeline matched; also Unleashed (timer)
+  Re-Volt                              39 / 59
+  Road Rash 64                         36 / 44; also 50 and Unleashed (timer)
+  Shadow Man                           40.0 in the first level (the cap sits in the game's frame step)
+  Star Wars Episode I: Racer           races capped at 40 / 50; also Unleashed (timer)
+  Super Smash Bros.                    37 / 55; also 50
+Already uncapped (nothing to lift): Clay Fighter 63 1/3, Dark Rift (60 fps), San Francisco Rush,
+Tetrisphere, Wayne Gretzky's 3D Hockey, Wonder Project J2. Unleashed (timer) only: Pilotwings 64, Star Wars: Shadows of the Empire.
+Not offered - the game steps its logic once per frame, so a higher rate would speed the whole game
+up: Cruis'n USA, Donkey Kong 64, Gex 3, Hydro Thunder, Kirby 64, Mega Man 64, Paper Mario, Quest 64,
+Resident Evil 2, Ridge Racer 64, Rogue Squadron, Star Fox 64, Tarzan, WWF No Mercy, Yoshi's Story,
+Wipeout 64 (its limiter is kept on the video signal: "timer"), Majora's Mask (see section 3), and the
+other games marked "-". Ocarina of Time gets frame interpolation instead (section 3).
+
+BLACK BARS: Original / Half / Removed  (5 games)
+------------------------------------------------
+Sets the black bars the game draws over cutscenes: Half makes them half as high, Removed takes them
+away so the whole picture shows. Works at any aspect. The window starts at Half. Majora's Mask,
+Ocarina of Time, Turok 2, Turok 3 and Turok: Rage Wars (details in section 3).
+
+DRAW DISTANCE  (63 games; not Cruis'n USA, Mortal Kombat Trilogy, NBA Hangtime)
+------------------------------------------------------------------------------
+Draws farther into the distance: the number (1.00 - 2.50) is how many times farther; choosing an
+aspect ratio sets it to that aspect's extra width (16:9 1.33, 21:9 1.75). Unleashed (one step past
+2.50 with the + button) takes each game as far as its depth buffer allows - its far / near to 4096,
+a factor of 1.00 to 8.00 (the log gives each game's factor); surfaces less than 1.6% of their distance
+apart may start to fight (Z-fighting) at the very edge of the view. Files are tagged "DrawUnleashed".
+Can cost frame rate. Where a game's fog is set relative to its far plane the fog thins out; games
+marked "fog kept" in section 3 keep it where it was.
+Not done: Cruis'n USA (its fixed projections already reach about 21,800 x the near plane; the view
+ends where the game stops drawing, not at a far plane), Mortal Kombat Trilogy (2D), NBA Hangtime (its
+court uses the CPU's own projection).
+
+UNLEASHED 64 BUTTON AND SOUNDS
+------------------------------
+The Unleashed 64 logo selects 16:9, Vx2, Unleashed frame rate, draw distance Unleashed and Black bars
+Half, with Output: Patched ROM.
+Sounds come from your own ROMs (nothing of the games is stored in the patcher):
+  - A ROM patched with Unleashed frame rate or draw distance plays its game's sound: Majora's Mask -
+    Skull Kid's laugh, Ocarina of Time - Navi's "Watch out!", Star Fox 64 - the narrator's "Good luck",
+    Super Mario 64 - Mario's "Yahoo!".
+  - With a Killer Instinct Gold ROM in the batch or its folder: "Ultra Combo" when a batch of 14 or
+    more ROMs finishes; in Datel File mode "Combo Breaker" when the options go over 64 codes and
+    "Perfect" at exactly 64 codes or at the game's most options that fit.
+  - The Mute button (the console's RESET button in the picture) silences all of the patcher's sound.
+
+OUTPUT: PATCHED ROM OR DATEL FILE (SummerCart64)
+------------------------------------------------
+  Patched ROM - (default) a patched copy of each ROM, any number at once.
+  Datel File  - a code file for the SummerCart64 menu, named like the ROM with the extension .datel.
+                Put it next to the ROM on the SD card and turn on Use Cheats for the ROM in the menu;
+                the unmodified ROM then runs with the patch applied as codes. One game at a time;
+                needs an Expansion Pak (the menu's rule).
+In Datel File mode every option starts at Original, the menus only offer options that fit the loaded
+game, and the line under the log counts the codes per option (e.g. "16:9 (4) + 40fps (58) = 62
+codes"). The SummerCart64 menu loads at most 64 codes: over 64 the line turns red and no file is made.
+Limits:
+  - Codes are applied while the game runs, after it has booted: a change to something the game sets
+    up only once at boot (where its framebuffers go, its first video mode) can come too late, so the
+    resolution options may not work from a .datel file the way they do in a patched ROM.
+  - Not possible as a .datel file (the patcher says so): GoldenEye up to 40 fps and wide aspects,
+    Conker wide aspects, Mystical Ninja and Ogre Battle wide aspects, Quest 64 and Super Smash Bros.
+    at 360i / 270p / 540i / Hx2 / Vx2.
+  - Never tried on a SummerCart64; the codes were checked against the patched ROMs.
+
+COMMAND LINE (the Windows window takes these words as its starting options; other platforms patch)
+----------------------------------------------------------------------------------------------------
+  patcher [aspect] [resolution] [frame rate] [options] rom.z64 ...
+  aspect      4:3, 3:2, 16:10, 16:9 (default), 21:9
+  resolution  240p, 480i, 360i, 270p, 540i, hx2, vx2
+  frame rate  original, 40fps, 50fps, 60fps, unleashed
+  options     drawdist (the aspect's factor), drawdist=1.5, drawdist=unleashed; halfbars, noletterbox,
+              fullbars; datel
 
 
-5. RECOGNISED BUT NOT PATCHABLE YET  (4 games)
-----------------------------------------------
-The patcher identifies these and leaves the file unchanged.
+3. PER-GAME NOTES
+=================
+Everything specific to a game. "Resolutions" means 360i / 270p / 540i / Hx2 / Vx2 (Expansion Pak
+needed). "Tried" means in Project64.
 
-  Quake II                             - the ROM already outputs 480i; no widescreen yet
-  Star Wars: Shadows of the Empire     - video-mode data is inside packed data
-  Turok: Dinosaur Hunter               - video-mode data is inside packed data
-  (Perfect Dark's 480i - see section 3)
+  1080 Snowboarding                    - Resolutions: ROM grows to 17 MB; logos, title and attract demo
+                                         tried. Draw distance: trees, fences and crowds draw farther.
+  Banjo-Kazooie                        - Both releases. Resolutions: the game is asked for a bigger picture
+                                         (its own size settings); intro, title and attract tried; in-game
+                                         HUD and pause screen not yet seen. Frame rate: input gate; up to
+                                         40 withdrawn. Draw distance: bigger levels show more; actors keep
+                                         their own draw distances.
+  Banjo-Tooie                          - Widescreen: 16:9 is the game's own Settings -> Wide-Screen Mode;
+                                         3:2, 16:10 and 21:9 change that mode's width, so turn it on in the
+                                         game. Resolutions: bigger picture as Banjo-Kazooie; intro, title,
+                                         attract, file select and a new game's opening tried; later
+                                         gameplay untested (the game has an unlocated run-time code check).
+                                         Frame rate: needs an Expansion Pak; based on the community "Sixty
+                                         Frames" code - 60 except a few scenes it keeps at 30; input gate.
+                                         Draw distance: needs an Expansion Pak.
+  Blast Corps                          - Both releases. Its code is packed: unpacked, patched and packed
+                                         again. Resolutions: the first level with its HUD tried.
+  Castlevania: Legacy of Darkness      - Resolutions: leave the game's own HIGH resolution off (it still
+                                         works, at 640x480); menus, intro and the first scenes tried.
+                                         Draw distance: fog kept.
+  Clay Fighter 63 1/3                  - Resolutions: ROM grows by 64 KB; menus and fights tried. Frame
+                                         rate: already uncapped - one logic step and one frame per retrace;
+                                         fights reached 60 fps at 60 steps a second with a 6x CPU in
+                                         Project64 (at stock speed it slows down when a frame runs long).
+  Conker's Bad Fur Day                 - Resolutions: the game keeps its 292x216 layout and is scaled;
+                                         intro tried at all five, 360i also menus and a new game's
+                                         opening. Frame rate: input gate; up to 40 withdrawn. Draw
+                                         distance: the fog thins out. Datel: no wide aspects.
+  Cruis'n USA                          - All three releases; resolutions on Rev 2 only (ROM grows by 64 KB;
+                                         title and intro tried). No draw distance (see section 2).
+  Dark Rift                            - Resolutions: intro and fights tried. Frame rate: already runs at
+                                         60 (its counters and display lists follow every retrace).
+  Diddy Kong Racing                    - Both releases. Frame rate: logic steps by the retraces that passed
+                                         (intro matched stock; gameplay untested). Draw distance: objects
+                                         (trees, props, racers) draw farther; the track itself is drawn by
+                                         a visibility table and doesn't change; in 3-player games the
+                                         game's own halving is replaced.
+  Donkey Kong 64                       - Needs an Expansion Pak (as the game). Resolutions: the heap gives
+                                         up memory for the bigger buffers (163 KB to 1.1 MB; when short,
+                                         the game reloads cached models and textures); logos, DK Rap,
+                                         title, attract demos, a new game, DK Isles and the pause menu
+                                         tried.
+  Doom 64                              - Both releases. Frame rate: the game times its frames and tics by
+                                         the retraces passed, so it keeps its speed (demo timeline matched
+                                         stock). Resolutions: 32-bit framebuffers; about 23 of its 30 fps
+                                         in Project64 at stock speed, 30 with an overclock.
+  Eikou no Saint Andrews (Japan)       - Resolutions: its demo tried (one small sprite early in it is not
+                                         drawn).
+  F-Zero X                             - Resolutions and up to 40: ROM grows to 17 MB; menus and a race
+                                         tried; the boot logo is narrower at Hx2. Draw distance: the race
+                                         view's own projection.
+  FIFA Soccer 64                       - Its code is packed: unpacked, patched and packed again. It builds
+                                         its own video mode, so the converted standard mode is used (its
+                                         screen-position option no longer moves the picture). Menus and the
+                                         stadium tried; a match not yet at the resolutions. Project64: it
+                                         stops with "BREAK" when the emulator's timing is off (the stock
+                                         ROM too); it ran with ViRefresh=2800 in its game settings.
+  Gex 3: Deep Cover Gecko              - Intro tried.
+  GoldenEye 007                        - 480i: its video data is repacked (takes a few seconds).
+                                         Resolutions: ROM grows by 64 KB; the 440x330 menus keep their own
+                                         size; intro tried, gameplay not yet seen. Datel: no up to 40, no
+                                         wide aspects.
+  Harvest Moon 64                      - Draw distance: close overhead camera, no visible change seen.
+  Hexen                                - Resolutions: logos, intro and attract (also 360i) tried.
+  Hydro Thunder                        - Resolutions: ROM grows by 64 KB; title, menus and an attract race
+                                         tried (slower in Project64 than the original). Draw distance: its
+                                         only projection; no visible change seen in races.
+  International Superstar Soccer 64    - Resolutions: matches tried; its intro animation is drawn by the CPU
+                                         and stays small; Vx2's title screen shows stripes.
+  Jet Force Gemini                     - Resolutions: ROM grows by 64 KB; intro, title and attract tried.
+                                         Frame rate: Diddy Kong Racing's engine (title matched stock).
+  Killer Instinct Gold                 - Every release. 480i: boot logos and menus (fights already run at
+                                         480i). Resolutions: its fights already draw 640x480 - the video
+                                         modes present that picture, which gains no detail (Hx2 and Vx2
+                                         show fewer lines / dots of the fights than 480i).
+  Kirby 64: The Crystal Shards         - Resolutions: ROM grows by 64 KB; logos, intro, title, file select
+                                         and the copy-ability tutorial tried; backgrounds drawn in copy
+                                         mode (tutorial panel, storybook frame) keep their size.
+  Legend of Zelda: Majora's Mask       - Black bars: also the Z-targeting bars. Resolutions: USA release
+                                         only (the Zelda Collection keeps its video mode); needs an
+                                         Expansion Pak (as the game); ROM grows by 64 KB; 360i is 416x360
+                                         and 540i 272x540 at every aspect (each buffer at most 300 KB);
+                                         the pause background, pictograph and motion blur are made at
+                                         320x240 and drawn back at the picture's size; title and attract
+                                         tried, pause menu and Bombers' Notebook not yet seen. Frame rate:
+                                         not offered (20 fps by a 3-retrace wait, logic per frame; no N64
+                                         high-frame-rate patch exists). Draw distance: both releases.
+  Legend of Zelda: Ocarina of Time     - Widescreen: a few menu / overlay views stay 4:3. Black bars: also
+                                         the Z-targeting bars. Resolutions: USA 1.0 only; ROM grows by 64
+                                         KB; logos, title, file select, name entry and the opening to
+                                         Link's house tried; pre-rendered room backgrounds keep their
+                                         size. Frame rate (up to 60 / Unleashed; USA 1.0; NEEDS an
+                                         Expansion Pak): frame interpolation - the logic keeps its stock
+                                         20 updates a second and every picture in between is drawn with
+                                         models, camera and sword trails blended, so it looks smoother at
+                                         the correct speed (up to 60 when the console has the speed:
+                                         Unleashed+). Pause menu and scene changes keep the stock pacing.
+                                         Our own code, stored past the ROM's end (ROM grows by 128 KB);
+                                         tried in Project64 (title, Kokiri Forest, pause, Hyrule Field).
+                                         No Datel codes. (The community OoT-HFR patch is another way.)
+                                         Draw distance: every release, OoT-HFR too.
+  Mario Kart 64                        - Resolutions: trackside screens copy from the bigger picture. Frame
+                                         rate: races step once per retrace that really passed, so speed is
+                                         right at any frame rate; animations, HUD and course effects keep
+                                         their stock 30 (race timer 19.96 s per 20 s at 60); the attract
+                                         demo drifts (its replay steps per frame); multiplayer not tried.
+                                         Draw distance: fog kept (Choco Mountain, Toad's Turnpike).
+  Mega Man 64                          - Draw distance: intro only seen.
+  Mischief Makers                      - Widescreen (2D): shows more of the stage at the sides; objects at
+                                         the new edges may pop in. Resolutions and wide 480i: Rev 1 (a
+                                         small meter at the top line is drawn longer); title and menus
+                                         tried. Draw distance: both releases.
+  Mortal Kombat Trilogy                - Rev 2: widescreen rework (360 / 384 / 424 / 560 x 240), always
+                                         480i, needs an Expansion Pak, no 4:3 build; at 21:9 black may
+                                         show at the far sides near stage edges, and background layers
+                                         too narrow for the view are stretched. Original and Rev 1: 480i
+                                         at 4:3. Resolutions: Rev 2; ROM grows by 64 KB; 4:3 tried on
+                                         every screen; wider aspects scale the rework's picture (Project64
+                                         shows it with blocky textures). No draw distance (2D).
+  MRC: Multi-Racing Championship       - One video mode.
+  Mystical Ninja Starring Goemon       - Resolutions: ROM grows by 64 KB; intro tried. Datel: no wide
+                                         aspects.
+  NBA Hangtime                         - 480i and resolutions only: its court is drawn with the CPU's own
+                                         projection - no widescreen, no draw distance.
+  Ogre Battle 64                       - Resolutions and wide 480i: Rev 1; ROM grows by 64 KB; intro,
+                                         opening and the first story scene tried. Draw distance: both
+                                         releases; intro only seen. Datel: no wide aspects.
+  Paper Mario                          - Resolutions: title, file select and the first area tried.
+  Perfect Dark                         - Both releases. 480i: its low-resolution modes are made
+                                         interlaced; its own Hi-Res mode is left as it is. Resolutions:
+                                         ROM grows by 64 KB; the 320x220 picture is scaled (360i 480x330,
+                                         270p up to 480x248, 540i 360x496, Hx2 640x220, Vx2 320x440, the
+                                         letterbox kept); 360i and 540i stay at the 4:3 widths at every
+                                         aspect (memory); boot screens, intro and the Carrington Institute
+                                         menus tried; missions not yet played (less stage memory is left).
+  Pilotwings 64                        - Widescreen and draw distance: the frustum setter every view goes
+                                         through. Resolutions: title, pilot screens and flights tried.
+                                         Frame rate: Unleashed keeps its demo clock on the video signal.
+  Quake II                             - Resolutions: underwater warp effect off. Up to 40: the game ticks
+                                         on 2 of every 3 retraces. Draw distance: fog kept.
+  Quest 64                             - Resolutions: intro, title and first room tried. Datel: no
+                                         resolutions.
+  Re-Volt                              - Hx2 / Vx2: choose Medium resolution in the game (640x240 instead of
+                                         512x240); races not seen running. 270p / 540i: its game timing
+                                         follows the 50 Hz too. Draw distance: menus only seen.
+  Resident Evil 2                      - Both releases. Widescreen is a pillarbox: rooms are pre-rendered,
+                                         so the whole 4:3 picture is narrowed with black bars at the sides
+                                         - nothing is cropped; movies too. Resolutions: with an Expansion
+                                         Pak the game draws 640x480 itself and the video modes send that
+                                         picture; title, intro movie and first street tried. Draw distance:
+                                         fixed cameras, not seen in play.
+  Ridge Racer 64 (RR64)                - Resolutions: intro, attract and a 1-player race tried.
+  Road Rash 64                         - Hx2: choose High Res in the game's options. Vx2: the game's own
+                                         resolution option has no effect. 270p / 540i keep 60 Hz sound.
+  Saikyou Habu Shougi (Japan)          - Widescreen and draw distance for its 3D board. It already draws
+                                         640x480 itself, so no resolution options.
+  San Francisco Rush: Extreme Racing   - Resolutions: Rev 1; ROM grows by 64 KB; title and attract races
+                                         tried (Project64 shows some frames black; the picture in memory is
+                                         right). Frame rate: already uncapped (its scheduler holds the
+                                         display to 30; logic follows the retraces). Draw distance: both
+                                         releases.
+  Shadow Man                           - Resolutions: its own renderer draws the bigger picture (Hx2
+                                         640x240, Vx2 320x480, 360i 480-640 x360, 270p 360-632 x270, 540i
+                                         360 / 480 x540); logos, menus, intro and the first level tried.
+  Star Fox 64                          - Resolutions: both releases; wide 480i: original release.
+  Star Wars Episode I: Racer           - Resolutions: original release (not the Limited Run Rev 1); Hx2
+                                         needs an Expansion Pak (320x240 without); Vx2 uses the game's own
+                                         320x480 modes; the intro cutscene's letterbox sits too low at
+                                         360i / 270p. Frame rate: races capped at 40 / 50, other screens
+                                         keep their stock pace. Draw distance: both releases.
+  Star Wars: Rogue Squadron            - Resolutions: Rev 1; turn on Options -> High Resolution in the game
+                                         (Hx2: 640x224 progressive instead of 400x448; Vx2: 320x448);
+                                         logos and attract demo tried. Original release: High Resolution
+                                         is 512x448 there, no draw distance, no fix for flickering polygons
+                                         at the sides. Draw distance: Rev 1.
+  Star Wars: Shadows of the Empire     - Every release. Resolutions: the game's own resolution setting draws
+                                         the new size; ROM grows by 64 KB; intro, cutscene, menus, level
+                                         select and the first level tried. Frame rate: Unleashed (timer)
+                                         only - up to 40 / 50 withdrawn (its intro panels advance once per
+                                         shown frame).
+  Super Smash Bros.                    - Resolutions: ROM grows to 17 MB; logos, opening, menus, a bonus
+                                         stage and a 1P match tried. Up to 40: match clock matched; the
+                                         intro and logos keep their own rate. Datel: no resolutions.
+  Superman 64                          - Draw distance: the city shows far beyond the old fog wall.
+  Tarzan                               - Widescreen: ROM grows by 64 KB. Resolutions: ROM grows by 64 KB;
+                                         scales from its 400x240 picture; logos and title menu tried.
+  Tetrisphere                          - Resolutions: logos and attract (also 270p) tried.
+  Turok: Dinosaur Hunter               - Widescreen: patched ROM is 12 MB (the game code is stored
+                                         unpacked). Resolutions and wide 480i: original release; in an
+                                         emulator set 8 MB for the ROM; intro and the first level tried;
+                                         the sun flare may show or hide slightly late. Draw distance:
+                                         every release; its fog thins out.
+  Turok 2: Seeds of Evil               - Resolutions: Rev 1; its high-res mode (default with an Expansion
+                                         Pak) becomes native at every aspect; logos and intro tried. Black
+                                         bars Half: the bar factor 0.5 becomes 0.25. Draw distance: fog
+                                         kept.
+  Turok 3: Shadow of Oblivion          - Resolutions: choose high resolution in the game; never run in a
+                                         level. Black bars Half: as Turok 2 for its main bars; its second
+                                         bar path keeps full bars. Draw distance: fog kept.
+  Turok: Rage Wars                     - Resolutions: Rev 1; never run in a level. Black bars Half: as
+                                         Turok 2. Up to 40 works on the original release too. Draw
+                                         distance: both releases; fog kept.
+  War Gods                             - Resolutions: logos and attract (also 540i) tried.
+  Wave Race 64                         - Both releases. Resolutions: title, menus and a race tried; 270p /
+                                         540i keep 60 Hz sound. Draw distance: the race camera's far value.
+  Wayne Gretzky's 3D Hockey            - Both releases. Already uncapped (the engine of San Francisco Rush).
+  Wipeout 64                           - Resolutions: ROM grows by 64 KB; its 2D is Sprite2D, which
+                                         Project64 doesn't show scaled. Frame rate: none, but its frame
+                                         limiter is kept on the video signal (an overclock no longer
+                                         speeds it up).
+  Wonder Project J2 (Japan)            - Every option. Already steps and draws every retrace; no cutscene
+                                         bars seen.
+  WWF No Mercy                         - Resolutions: original release; ROM grows by 64 KB; scales from its
+                                         480x240 picture; intro and attract tried. Draw distance: both
+                                         releases.
+  Yoshi's Story                        - Resolutions: ROM grows by 64 KB; title, menus, story intro, Yoshi
+                                         select and the first level tried.
 
 
-QUICK REFERENCE
----------------
-Game                                   Aspect           Resolution   Frame rate
-1080 Snowboarding                      all              all          -
-Banjo-Kazooie                          all              all          -
-Banjo-Tooie                            own setting      all          -
-Castlevania: Legacy of Darkness        all              all          -
-Clay Fighter 63 1/3                    all              all          -
-Conker's Bad Fur Day                   all              all          -
-Cruis'n USA                            4:3              all          -
-Diddy Kong Racing                      all              all          60 / 40
-Donkey Kong 64                         4:3              all          -
-F-Zero X                               4:3              all          -
-Gex 3: Deep Cover Gecko                all              all          60
-GoldenEye 007                          all              all          -
-Harvest Moon 64                        all              all          -
-Hydro Thunder                          all              all          -
-Jet Force Gemini                       all              all          -
-Killer Instinct Gold                   all              all          -
-Kirby 64: The Crystal Shards           4:3              all          -
-Legend of Zelda: Majora's Mask         4:3              all          -
-Legend of Zelda: Ocarina of Time       all              all          -
-Mario Kart 64                          all              all          60
-Mega Man 64                            all              all          -
-Mischief Makers                        4:3              all          -
-Mortal Kombat Trilogy                  16:9 only        480i only    -
-Mystical Ninja Starring Goemon         all              all          -
-Ogre Battle 64                         all              all          -
-Paper Mario                            4:3              all          -
-Perfect Dark                           3:2 to 21:9      -            -
-Re-Volt                                all              all          -
-Resident Evil 2                        4:3              all          -
-Ridge Racer 64 (RR64)                  4:3              all          -
-Road Rash 64                           4:3              all          -
-San Francisco Rush: Extreme Racing     4:3              all          -
-Shadow Man                             4:3              all          -
-Star Fox 64                            all              all          60 / 40
-Star Wars Episode I: Racer             4:3              all          -
-Star Wars: Rogue Squadron              all              all          -
-Super Mario 64                         all              all          -
-Super Smash Bros.                      all              all          -
-Superman 64                            all              all          -
-Tarzan                                 4:3              all          -
-Turok 2: Seeds of Evil                 4:3              all          -
-Turok 3: Shadow of Oblivion            4:3              all          -
-Turok: Rage Wars                       4:3              all          -
-Wave Race 64                           all              all          -
-Wipeout 64                             all              all          -
-Yoshi's Story                          all              all          60
+4. RELEASES
+===========
+Every release gets the same options except where noted (section 3). Other releases don't count as
+games of their own.
 
-"all" aspect = 4:3, 3:2, 16:10, 16:9, 21:9.  "all" resolution = Original, 360p, 360i, 480i, 540i.
+  Banjo-Kazooie                        original, Rev 1
+  Cruis'n USA                          original, Rev 1, Rev 2
+  Diddy Kong Racing                    original, Rev 1
+  Killer Instinct Gold                 original, Rev 1, Rev 2
+  Legend of Zelda: Majora's Mask       original, Zelda Collection
+  Legend of Zelda: Ocarina of Time     1.0, Rev 1, Rev 2, and 1.0 with the OoT-HFR fan patch applied
+                                       (widescreen, 480i, black bars; apply HFR first)
+  Mischief Makers                      original, Rev 1
+  Mortal Kombat Trilogy                original, Rev 1, Rev 2
+  Ogre Battle 64                       original, Rev 1
+  Perfect Dark                         original, Rev 1
+  Resident Evil 2                      original, Rev 1
+  San Francisco Rush                   original, Rev 1
+  Star Fox 64                          original, Rev 1
+  Star Wars Episode I: Racer           original, Rev 1 (Limited Run Games)
+  Star Wars: Rogue Squadron            original, Rev 1
+  Star Wars: Shadows of the Empire     original, Rev 1, Rev 2
+  Turok: Dinosaur Hunter               original, Rev 1, Rev 2
+  Turok 2: Seeds of Evil               original, Rev 1
+  Turok: Rage Wars                     original, Rev 1
+  Wave Race 64                         original, Rev 1
+  WWF No Mercy                         original, Rev 1
+  Blast Corps, Doom 64, Wayne Gretzky's 3D Hockey: original, Rev 1
+Japan-only: Eikou no Saint Andrews, Saikyou Habu Shougi, Wonder Project J2.
+
+
+5. TESTING AND HISTORY
+======================
+Testing: patches were tried in Project64 (GLideN64), mostly in intros, attract demos and the first
+scenes; none on a console unless a note says so. Each draw distance was checked by cutting the far
+plane to x0.05 (the scenery vanishes, so the patched value is the one in use). Frame rates were
+checked against the stock game's timeline; Unleashed and the caps also in Project64 set up like the
+Analogue 3D's Unleashed+ overclock and at 4x / 6x CPU speed. Other releases were checked by building
+every option. Details of how each patch was built and tested: N64 Patch Techniques.md.
+
+Withdrawn frame-rate patches (a higher rate made the game run faster, or did nothing): Blast Corps
+(2026-12-03: its scheduler holds each finished frame until 2 retraces after the last swap; allowing 1
+drew up to 60 but the intro ran ~10 s ahead of stock by 30 s - its logic steps once per frame), Castlevania:
+Legacy of Darkness (2026-12-03: its retrace handler starts a frame every 2nd retrace, the interval coming from a
+per-scene table; every retrace drew 60 but the Expansion Pak screen's model turned twice as fast), Cruis'n USA,
+Donkey Kong 64 (also a 40 fps attempt in 2026-12-01: the logo and DK Rap still ran ahead), Gex 3,
+Hydro Thunder (a race ran twice as fast), Kirby 64 (also input-gated: walking steps once per frame),
+Mega Man 64, Paper Mario, Quest 64, Resident Evil 2, Ridge Racer 64, Rogue Squadron, Star Fox 64,
+Tarzan, Wipeout 64 (races ran 1.45x fast), WWF No Mercy, Yoshi's Story; Banjo-Kazooie's and Conker's
+up to 40 (their 40 pacing doesn't return to the stock pace with the input gate); Shadows of the
+Empire's up to 40 / 50 (2026-12-03).
+
+Checked 2026-12-03, no frame-rate option possible (each game was run with Project64's CPU slowed to a third,
+which makes a game whose logic steps once per frame fall behind its normal timeline):
+  International Superstar Soccer 64, War Gods, Wave Race 64 - fell behind (the match / fight clock / demo race
+    ran slower); ISS64 builds its game update into each frame, two retraces apart.
+  Ogre Battle 64 - its story text fell behind; 30 fps cap at 6x CPU.
+  Hexen - its logic runs in 30 Hz tics counted from the video signal: drawing above 30 would only repeat
+    frames (it would need frame interpolation).
+  MRC - its present waits two retraces; making it one stopped the game (earlier test).
+  NBA Hangtime - 30 fps cap at 1x and 6x CPU; its logic timing could not be measured (menus need input).
+  Saikyou Habu Shougi, Eikou no Saint Andrews - their CPU opponent / demo is CPU-bound, so the test can't
+    separate logic from drawing; 30 fps cap (Shougi) at 6x CPU.
+  Majora's Mask, Super Mario 64 - step their logic once per frame (their decompilations show it). Ocarina of
+    Time does too; since 2026-12-03 it has frame interpolation instead (section 3).
+  FIFA Soccer 64 - not measured (Project64 runs it only with changed timing, section 3).
+
+Changes:
+  2026-11-28  360p / 360i / 540i as video-mode-only options removed (the Analogue 3D shows every signal
+              in a 480-line frame); 360i, 270p and 540i came back later as real resolutions.
+  2026-11-29  Up to 40 fps for the games with a 60 fps patch.
+  2026-12-01  360i at 60 Hz (was 40 Hz); 270p / 540i at 50 Hz PAL; Hx2 / Vx2 for many games; Killer
+              Instinct Gold, GoldenEye, Banjo, Conker resolutions; Perfect Dark 480i.
+  2026-12-02  Unleashed frame rate and draw distance; up to 50 fps; 15 games added (Blast Corps, Dark
+              Rift, Doom 64, Eikou no Saint Andrews, FIFA, Hexen, ISS64, MRC, NBA Hangtime, Pilotwings
+              64, Saikyou Habu Shougi, Tetrisphere, War Gods, Wayne Gretzky, Wonder Project J2); draw
+              distance range 1.00 - 2.50 (was 2.22); Resident Evil 2 pillarbox (was a zoom-crop);
+              Datel File output; fewer Datel lines.
+  2026-12-03  Real resolutions (the game draws the bigger picture) for every game that had only video
+              modes; Black bars menu with Half (was a "Black bar removal" checkbox); input gate for
+              Banjo-Kazooie, Banjo-Tooie, Conker; Shadows of the Empire every release; Pilotwings and
+              Wonder Project J2 draw distance; Datel menus offer only what fits; Ocarina of Time up to
+              60 fps / Unleashed by frame interpolation (USA 1.0, Expansion Pak); Ocarina of Time Hx2 /
+              Vx2 / 360i / 270p / 540i: pre-rendered rooms (Link's house, shops, houses) fill the picture.
